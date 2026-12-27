@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Registration Form</title>
+</head>
+<body>
+    <h1>Course Registration Form</h1>
+    <form action="http://127.0.0.1:5500/form.html">
+        <fieldset>
+            <legend>Personal Details</legend>
+            <table>
+                <tr>
+                    <td><label>First Name</label></td>
+                    <td><input type="text" name="FN" placeholder="John" size="15"></td>
+                </tr>
+
+                <tr>
+                    <td><label>Surname</label></td>
+                    <td><input type="text" name="LN" placeholder="H" size="15"></td>
+                </tr>
+
+                <tr>
+                    <td><label>MobileNumber</label></td>
+                    <td><input type="tel" name="mob" placeholder="9449620765" size="15" maxlength="10"></td>
+                </tr>
+
+                <tr>
+                    <td><label>Email</label></td>
+                    <td><input type="email" name="mail" size="15" placeholder="john@gmail.com"></td>
+                </tr>
+
+                <tr>
+                    <td><label>Password</label></td>
+                    <td><input type="password" name="pwd" size="15" placeholder="min 10 characters"></td>
+                </tr>
+
+                <tr>
+                    <td><label>Confirm Password</label></td>
+                    <td><input type="password" name="cwpwd" size="15" placeholder="min 10 characters"></td>
+                </tr>
+
+                <tr>
+                    <td><label>DOB</label></td>
+                    <td><input type="date" name="dob"></td>
+                </tr>
+
+                <tr>
+                    <td><label>Gender</label></td>
+                    <td>
+                        <input type="radio" name="gender" value="M">Male
+                        <input type="radio" name="gender" value="F">Female
+                        <input type="radio" name="gender" value="C">Custom
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label>SelectCountry</label></td>
+                    <td>
+                        <select name="Country">
+                            <option value="India">India</option>
+                            <option value="USA">USA</option>
+                            <option value="China">China</option>
+                            <option value="UAE">UAE</option>
+                            <option value="Japan">Japan</option>
+                            <option value="Russia">Russia</option>
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label>Upload Picture</label></td>
+                    <td><input type="file" name="pic"></td>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        <input type="reset">
+                    </td>
+                </tr>
+            </table>
+
+        </fieldset>
+
+        <fieldset>
+            <legend>Course Details</legend>
+
+            <table>
+                <tr>
+                    <td><label>Select Course</label></td>
+                    <td>
+                        <select name="Course">
+                            <option value="PFS">Python Full Stack</option>
+                            <option value="JFS">Java Full Stack</option>
+                            <option value="MAT">Manual and Automation Testing</option>
+                            <option value="Dops">Devops</option>
+                            <option value="DS">Python for Data Science</option>
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label>Delivery Mode</label></td>
+                    <td>
+                        <input type="checkbox" name="mode1" value="ON">ONLINE
+                        <input type="checkbox" name="mode2" value="OFF">OFFLINE
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label>Comments</label></td>
+                    <td>
+                        <textarea rows="4" cols="40"></textarea>
+                    </td>
+                </tr>
+            </table>
+        </fieldset>
+        <table>
+            <tr>
+                <td>
+                    <input type="image" src="https://cdn3d.iconscout.com/3d/premium/thumb/submit-button-3d-icon-png-download-13613130.png?f=webp" height="75" width="75" alt="Submit">
+                </td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html> 
+
+
+
+
+
+
+
