@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Course Registration Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            max-width: 650px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        fieldset {
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        legend {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            padding: 0 8px;
+        }
+
+        table {
+            width: 100%;
+            border-spacing: 10px;
+        }
+
+        td {
+            padding: 5px;
+            color: #333;
+        }
+
+        td:first-child {
+            width: 35%;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="password"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 95%;
+            padding: 9px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 5px;
+        }
+
+        input[type="file"] {
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #777;
+        }
+
+        input[type="reset"] {
+            padding: 8px 18px;
+            background-color: #e5e5e5;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        input[type="reset"]:hover {
+            background-color: #d5d5d5;
+        }
+
+        .submit-btn {
+            display: block;
+            margin: 15px auto 0;
+            padding: 12px 35px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #555;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 10px;
+            }
+
+            form {
+                padding: 15px;
+            }
+
+            table {
+                border-spacing: 5px;
+            }
+
+            td {
+                display: block;
+                width: 100%;
+            }
+
+            td:first-child {
+                width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Course Registration Form</h1>
+
+    <form action="http://127.0.0.1:5500/form.html"
+          method="GET">
+
+        <fieldset>
+
+            <legend>Personal Details</legend>
+
+            <table>
+
+                <tr>
+                    <td><label for="fname">First Name</label></td>
+                    <td>
+                        <input type="text" id="fname" name="FN"
+                               placeholder="John" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="lname">Surname</label></td>
+                    <td>
+                        <input type="text" id="lname" name="LN"
+                               placeholder="H" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="mobile">Mobile Number</label></td>
+                    <td>
+                        <input type="tel" id="mobile" name="mob"
+                               placeholder="9449620765"
+                               maxlength="10"
+                               pattern="[0-9]{10}" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="email">Email</label></td>
+                    <td>
+                        <input type="email" id="email" name="mail"
+                               placeholder="john@gmail.com" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="password">Password</label></td>
+                    <td>
+                        <input type="password" id="password" name="pwd"
+                               placeholder="Minimum 10 characters"
+                               minlength="10" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="confirm">Confirm Password</label></td>
+                    <td>
+                        <input type="password" id="confirm" name="cwpwd"
+                               placeholder="Confirm password"
+                               minlength="10" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="dob">DOB</label></td>
+                    <td>
+                        <input type="date" id="dob" name="dob" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Gender</td>
+                    <td>
+                        <input type="radio" name="gender" value="M" required> Male
+
+                        <input type="radio" name="gender" value="F"> Female
+
+                        <input type="radio" name="gender" value="C"> Custom
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="country">Select Country</label></td>
+                    <td>
+                        <select name="Country" id="country" required>
+                            <option value="">Select Country</option>
+                            <option value="India">India</option>
+                            <option value="USA">USA</option>
+                            <option value="China">China</option>
+                            <option value="UAE">UAE</option>
+                            <option value="Japan">Japan</option>
+                            <option value="Russia">Russia</option>
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="picture">Upload Picture</label></td>
+                    <td>
+                        <input type="file" id="picture" name="pic"
+                               accept="image/*">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="2">
+                        <input type="reset" value="Reset">
+                    </td>
+                </tr>
+
+            </table>
+
+        </fieldset>
+
+        <fieldset>
+
+            <legend>Course Details</legend>
+
+            <table>
+
+                <tr>
+                    <td><label for="course">Select Course</label></td>
+                    <td>
+                        <select name="Course" id="course" required>
+                            <option value="">Select Course</option>
+                            <option value="PFS">Python Full Stack</option>
+                            <option value="JFS">Java Full Stack</option>
+                            <option value="MAT">Manual and Automation Testing</option>
+                            <option value="Dops">Devops</option>
+                            <option value="DS">Python for Data Science</option>
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Delivery Mode</td>
+                    <td>
+                        <input type="checkbox" name="mode1" value="ON">
+                        ONLINE
+
+                        <input type="checkbox" name="mode2" value="OFF">
+                        OFFLINE
+                    </td>
+                </tr>
+
+                <tr>
+                    <td><label for="comments">Comments</label></td>
+                    <td>
+                        <textarea id="comments" name="comments"
+                                  rows="4" cols="40"
+                                  placeholder="Enter your comments"></textarea>
+                    </td>
+                </tr>
+
+            </table>
+
+        </fieldset>
+
+        <button type="submit" class="submit-btn">
+            Submit
+        </button>
+
+    </form>
+</body>
+</html>

@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Home</title>
+
+<style>
+
+/* GENERAL STYLING */
+
+:root {
+    --background: #f7f7fc;
+    --surface: #ffffff;
+    --heading: #20213a;
+    --paragraph: #77788c;
+    --accent: #7057e8;
+    --navbar: #20213a;
+    --border: #ececf5;
+}
+
+[data-theme="dark"] {
+    --background: #121326;
+    --surface: #20213a;
+    --heading: #f5f5ff;
+    --paragraph: #b0b1c8;
+    --accent: #9b87ff;
+    --navbar: #0b0c1c;
+    --border: #34354e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--heading);
+    transition: background 0.3s, color 0.3s;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: var(--navbar);
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #a995ff;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.nav-links a {
+    color: #d4d3e4;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 9px 13px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background: #7057e8;
+    color: white;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.nav-buttons button {
+    background: #34344f;
+    color: white;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#menu {
+    display: none;
+}
+
+/* HERO SECTION */
+
+.hero {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 65px 45px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #29234f, #7057e8);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    width: 280px;
+    height: 280px;
+    background: #ffffff18;
+    border-radius: 50%;
+    position: absolute;
+    right: -70px;
+    top: -100px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.tag {
+    display: inline-block;
+    background: #ffffff20;
+    border: 1px solid #ffffff40;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #e2dfff;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 25px;
+    background: white;
+    color: #5c45d0;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: #e9e4ff;
+    transform: translateY(-3px);
+}
+
+/* STATISTICS */
+
+.stats {
+    display: flex;
+    gap: 45px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.stat-item strong {
+    display: block;
+    font-size: 29px;
+    margin-bottom: 4px;
+}
+
+.stat-item small {
+    color: #dedaff;
+    font-size: 13px;
+}
+
+/* SECTION HEADING */
+
+.section-heading {
+    max-width: 1050px;
+    margin: 55px auto 25px;
+    padding: 0 20px;
+}
+
+.section-heading small {
+    color: var(--accent);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 29px;
+    margin-top: 9px;
+}
+
+.section-heading p {
+    color: var(--paragraph);
+    margin-top: 9px;
+    line-height: 1.6;
+}
+
+/* PROJECT GRID */
+
+.project-grid {
+    max-width: 1050px;
+    margin: 0 auto 60px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+/* PROJECT CARD */
+
+.project-card {
+    display: block;
+    background: var(--surface);
+    text-decoration: none;
+    color: var(--heading);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 30px #7057e81c;
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.card-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+}
+
+.card-number {
+    font-size: 13px;
+    color: var(--paragraph);
+    font-weight: bold;
+}
+
+.purple {
+    background: #eee9ff;
+}
+
+.blue {
+    background: #e4f1ff;
+}
+
+.green {
+    background: #e2f8ee;
+}
+
+.orange {
+    background: #fff0df;
+}
+
+.pink {
+    background: #ffe8f0;
+}
+
+.yellow {
+    background: #fff7d9;
+}
+
+.project-card h3 {
+    font-size: 19px;
+    margin-bottom: 11px;
+}
+
+.project-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--paragraph);
+    min-height: 48px;
+}
+
+.card-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--navbar);
+    color: #c6c5d7;
+    text-align: center;
+    padding: 25px 15px;
+    font-size: 13px;
+}
+
+footer span {
+    color: #a995ff;
+}
+
+/* ANIMATION */
+
+.project-card {
+    animation: appear 0.7s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 900px) {
+
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero {
+        margin: 25px 18px;
+    }
+
+    .section-heading {
+        margin-top: 40px;
+    }
+}
+
+@media(max-width: 700px) {
+
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    #menu {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        order: 3;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+    }
+
+    .nav-buttons {
+        margin-left: auto;
+    }
+
+    .hero {
+        padding: 45px 25px;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .stats {
+        gap: 25px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <div class="logo">My Project<span></span></div>
+
+    <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="table.html">Table</a>
+        <a href="lists.html">Lists</a>
+        <a href="media.html">Media</a>
+        <a href="photos.html">Gallery</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="form.html">Form</a>
+    </div>
+
+    <div class="nav-buttons">
+        <button id="themeBtn" title="Change Theme">🌙</button>
+        <button id="menu">☰</button>
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="tag">WELCOME TO MY PROJECT SPACE</span>
+
+        <h1>Explore. Create.<br>Build Something Amazing.</h1>
+
+        <p>
+            A collection of creative mini projects built using
+            HTML, CSS and JavaScript. Discover interactive tables,
+            media players, image galleries and more.
+        </p>
+
+        <a href="#projects" class="hero-btn">
+            Explore Projects →
+        </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECT SECTION -->
+
+<div class="section-heading" id="projects">
+
+    <small>MY COLLECTION</small>
+    <p>
+        Select any project below to explore its features
+        and interactive functionality.
+    </p>
+
+</div>
+
+
+<!-- PROJECT CARDS -->
+
+<section class="project-grid">
+
+    <a href="table.html" class="project-card">
+
+        <div class="card-top">
+            <div class="card-icon purple">📊</div>
+            <span class="card-number"></span>
+        </div>
+
+        <h3>Smart Data Table</h3>
+
+        <p>
+            Organize information with searchable,
+            sortable and filterable data tables.
+        </p>
+
+        <span class="card-link">Explore Project →</span>
+
+    </a>
+    <a href="list.html" class="project-card">
+
+        <div class="card-top">
+            <div class="card-icon blue">📝</div>
+            <span class="card-number"></span>
+        </div>
+
+        <h3>Lists</h3>
+        <p>
+            Discover ordered lists, unordered lists,
+            accordion sections and task management.
+        </p>
+
+        <span class="card-link">Explore Project →</span>
+
+    </a>
+
+
+    <a href="media.html" class="project-card">
+
+        <div class="card-top">
+            <div class="card-icon green">🎬</div>
+            <span class="card-number"></span>
+        </div>
+
+        <h3>Media Player</h3>
+
+        <p>
+            Experience audio and video playback
+            with interactive media controls.
+        </p>
+
+        <span class="card-link">Explore Project →</span>
+
+    </a>
+
+
+    <a href="creativegallery.html" class="project-card">
+
+        <div class="card-top">
+            <div class="card-icon orange">🖼️</div>
+            <span class="card-number"></span>
+        </div>
+
+        <h3>Creative Gallery</h3>
+
+        <p>
+            Browse beautiful images using category
+            filters and an interactive gallery.
+        </p>
+
+        <span class="card-link">Explore Project →</span>
+
+    </a>
+
+
+    <a href="portfolio.html" class="project-card">
+
+        <div class="card-top">
+            <div class="card-icon pink">👤</div>
+            <span class="card-number"></span>
+        </div>
+
+        <h3>Personal Portfolio</h3>
+
+        <p>
+            Showcase your introduction, education,
+            technical skills and personal projects.
+        </p>
+
+        <span class="card-link">Explore Project →</span>
+
+    </a>
+
+
+    <a href="form.html" class="project-card">
+
+        <div class="card-top">
+            <div class="card-icon yellow">✉️</div>
+            <span class="card-number"></span>
+        </div>
+
+        <h3>Smart Registration Form</h3>
+
+        <p>
+            Build interactive forms with input fields,
+            validation and user-friendly design.
+        </p>
+
+        <span class="card-link">Explore Project →</span>
+
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 <span></span>Designed with HTML, CSS & JavaScript.
+    </p>
+
+</footer>
+
+
+<script>
+
+// DARK AND LIGHT MODE
+
+const themeBtn = document.getElementById("theme");
+const root = document.documentElement;
+
+try {
+    const savedTheme = localStorage.getItem("creative-theme");
+
+    if (savedTheme) {
+        root.dataset.theme = savedTheme;
+    }
+} catch (error) {}
+
+function updateThemeIcon() {
+    themeBtn.textContent =
+        root.dataset.theme === "dark" ? "☀️" : "🌙";
+}
+
+updateThemeIcon();
+
+themeBtn.addEventListener("click", function() {
+
+    const newTheme =
+        root.dataset.theme === "dark" ? "light" : "dark";
+
+    root.dataset.theme = newTheme;
+
+    try {
+        localStorage.setItem("creative-theme", newTheme);
+    } catch (error) {}
+
+    updateThemeIcon();
+
+});
+
+
+// MOBILE NAVIGATION
+
+document.getElementById("menu").addEventListener("click", function() {
+
+    document.getElementById("navLinks").classList.toggle("open");
+
+});
+
+
+// ACTIVE NAVIGATION
+
+const currentPage =
+    location.pathname.split("/").pop() || "index.html";
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    if (link.getAttribute("href") === currentPage) {
+        link.classList.add("active");
+    }
+
+});
+
+
+// ANIMATED COUNTERS
+
+document.querySelectorAll("[data-count]").forEach(element => {
+
+    let current = 0;
+
+    const target = Number(element.dataset.count);
+    const increment = Math.ceil(target / 50);
+
+    const counter = setInterval(() => {
+
+        current = Math.min(current + increment, target);
+
+        element.textContent = current;
+
+        if (current >= target) {
+            clearInterval(counter);
+        }
+
+    }, 35);
+
+});
+
+</script>
+
+</body>
+</html>
